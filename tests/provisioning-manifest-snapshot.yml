@@ -36,14 +36,8 @@
   do:
     - uninstallBundle: 'mvn:org.jahia.modules/content-editor/3.6.0'
 
-# copy-to-other-languages 4.x requires app-shell 4.0, which no 8.2.3 release ships
-- if: org.jahia.osgi.BundleUtils.getBundleBySymbolicName('app-shell',null).getVersion().getMajor() < 4
-  do:
-    - installBundle: 'mvn:org.jahia.modules/app-shell'
-      autoStart: true
-      uninstallPreviousVersion: true
-
 - installBundle:
+  - 'mvn:org.jahia.modules/app-shell'
   - 'mvn:org.jahia.modules/graphql-dxm-provider'
   - 'mvn:org.jahia.modules/jcontent'
   - 'mvn:org.jahia.modules/site-settings-seo'
